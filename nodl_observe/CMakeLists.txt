@@ -10,7 +10,11 @@ endif()
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic -Werror=switch)
-  add_link_options("-Wl,--no-undefined")
+  if(NOT APPLE)
+    # Apple's linker has no --no-undefined ("ld: unknown options: --no-undefined");
+    # erroring on undefined symbols is already its default.
+    add_link_options("-Wl,--no-undefined")
+  endif()
 endif()
 
 find_package(ament_cmake_auto REQUIRED)
